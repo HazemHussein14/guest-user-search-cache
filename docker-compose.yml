@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      target: development
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app/src:ro
+    depends_on:
+      - redis-server
+
+  redis-server:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
